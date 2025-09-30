@@ -1,100 +1,552 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Fullscreen Search Overlay</title>
+  <title>ระบบค้นหาแบบเต็มหน้าจอด้วย API</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
 
   <style>
-    body { font-family: Arial; }
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
     * { box-sizing: border-box; }
 
     .openBtn{
-      background: #f1f1f1;
+      background: #4a6ee0;
+      color: white;
       border: none;
-      padding: 10px 15px;
-      font-size: 20px;
+      padding: 12px 24px;
+      font-size: 18px;
       cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.3s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     }
-    .openBtn:hover{ background: #bbb; }
+    
+    .openBtn:hover{ 
+      background: #3a5bc7; 
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
 
     .overlay{
       height: 100%;
       width: 100%;
       display: none;
       position: fixed;
-      z-index: 1;
+      z-index: 1000;
       top: 0;
       left: 0;
-      background-color: rgb(0,0,0);
-      background-color: rgba(0,0,0,0.9);
+      background-color: rgba(0,0,0,0.92);
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
 
     .overlay-content{
       position: relative;
-      top: 46%;
-      width: 80%;
+      top: 40%;
+      transform: translateY(-50%);
+      width: 90%;
+      max-width: 700px;
       text-align: center;
-      margin-top: 30px;
-      margin: auto;
+      margin: 0 auto;
+      padding: 20px;
     }
 
     .overlay .closebtn{
       position: absolute;
-      top: 20px;
-      right: 45px;
-      font-size: 60px;
+      top: 30px;
+      right: 40px;
+      font-size: 50px;
       cursor: pointer;
       color: white;
+      transition: color 0.3s;
+      z-index: 1001;
     }
-    .overlay .closebtn:hover{ color: #ccc; }
+    
+    .overlay .closebtn:hover{ 
+      color: #ff5252; 
+      transform: scale(1.1);
+    }
+
+    .search-form {
+      display: flex;
+      width: 100%;
+      border-radius: 50px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
 
     .overlay input[type=text]{
-      padding: 15px;
-      font-size: 17px;
+      padding: 20px 25px;
+      font-size: 18px;
       border: none;
-      float: left;
-      width: 80%;
+      width: 85%;
       background: white;
+      outline: none;
     }
-    .overlay input[type=text]:hover{ background: #f1f1f1; }
+    
+    .overlay input[type=text]:focus{ 
+      background: #f8f9fa; 
+    }
 
     .overlay button{
-      float: left;
-      width: 20%;
-      padding: 15px;
-      background: #ddd;
-      font-size: 17px;
+      width: 15%;
+      padding: 20px;
+      background: #4a6ee0;
+      color: white;
+      font-size: 20px;
       border: none;
       cursor: pointer;
+      transition: background 0.3s;
     }
-    .overlay button:hover{ background: #ddd; }
+    
+    .overlay button:hover{ 
+      background: #3a5bc7; 
+    }
+
+    .search-results {
+      background: white;
+      border-radius: 8px;
+      margin-top: 30px;
+      max-height: 400px;
+      overflow-y: auto;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      display: none;
+      text-align: left;
+    }
+    
+    .search-results.show {
+      display: block;
+      animation: fadeIn 0.3s;
+    }
+    
+    .result-item {
+      padding: 15px 20px;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    .result-item:hover {
+      background: #f5f7ff;
+    }
+    
+    .result-item:last-child {
+      border-bottom: none;
+    }
+    
+    .result-title {
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #333;
+    }
+    
+    .result-link {
+      color: #4a6ee0;
+      font-size: 14px;
+      margin-bottom: 8px;
+      display: block;
+      text-decoration: none;
+    }
+    
+    .result-link:hover {
+      text-decoration: underline;
+    }
+    
+    .result-description {
+      color: #666;
+      font-size: 14px;
+    }
+    
+    .no-results {
+      padding: 20px;
+      text-align: center;
+      color: #888;
+    }
+    
+    .loading {
+      padding: 20px;
+      text-align: center;
+      color: #4a6ee0;
+    }
+    
+    .api-selector {
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .api-option {
+      background: rgba(255,255,255,0.1);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .api-option.active {
+      background: #4a6ee0;
+      border-color: #4a6ee0;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .content-section {
+      margin: 40px 0;
+      padding: 30px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+    
+    h2 {
+      color: #4a6ee0;
+      border-bottom: 2px solid #f0f0f0;
+      padding-bottom: 10px;
+    }
+    
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .feature-card {
+      background: #f8f9ff;
+      padding: 20px;
+      border-radius: 8px;
+      border-left: 4px solid #4a6ee0;
+    }
+    
+    .feature-card h3 {
+      margin-top: 0;
+      color: #333;
+    }
+    
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      padding: 20px;
+      color: #666;
+      border-top: 1px solid #eee;
+    }
+    
+    /* Responsive styles */
+    @media (max-width: 768px) {
+      .overlay-content {
+        width: 95%;
+        top: 35%;
+      }
+      
+      .search-form {
+        flex-direction: column;
+        border-radius: 8px;
+      }
+      
+      .overlay input[type=text] {
+        width: 100%;
+        padding: 15px;
+      }
+      
+      .overlay button {
+        width: 100%;
+        padding: 15px;
+      }
+      
+      .overlay .closebtn {
+        top: 20px;
+        right: 20px;
+        font-size: 40px;
+      }
+      
+      .api-selector {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <h1>ລະບົບຊອກຫາແບບເຕັມຮູບແບບດ້ວຍ API</h1>
+    </header>
+    <button class="openBtn" onclick="openSearch()">
+      <i class="fa fa-search"></i> ຄົ້ນຫາ
+    </button>
+  </div>
 
   <div id="myOverlay" class="overlay">
-    <span class="closebtn" onclick="closeSearch()" title="Close Overlay">&times;</span>
+    <span class="closebtn" onclick="closeSearch()" title="ปิดการค้นหา">&times;</span>
     <div class="overlay-content">
-      <form action="/action_page.php">
-        <input type="text" placeholder="Search.." name="search">
+      <div class="api-selector">
+        <div class="api-option active" data-api="news">ຂ່າວ</div>
+        <div class="api-option" data-api="wikipedia">ww</div>
+        <div class="api-option" data-api="dummy">ww</div>
+      </div>
+      
+      <form class="search-form" id="searchForm">
+        <input type="text" id="searchInput" placeholder="ค้นหา..." name="search" autocomplete="off">
         <button type="submit"><i class="fa fa-search"></i></button>
       </form>
+      <div class="search-results" id="searchResults"></div>
     </div>
   </div>
 
-  <h2>Fullscreen Search</h2>
-  <p>Click on the button to open the search box.</p>
-  <button class="openBtn" onclick="openSearch()">Open Search Box</button>
+  <footer>
+  </footer>
 
   <script>
+    let selectedAPI = 'news';
+    const dummyData = [
+      {
+        title: "HTML Basics",
+        description: "HTML (HyperText Markup Language)",
+        link: "https://example.com/html-basics",
+        keywords: ["html", "markup", "language", ""]
+      },
+      {
+        title: "CSS Styling",
+        description: "CSS (Cascading Style Sheets) ",
+        link: "https://example.com/css-styling",
+        keywords: ["css", "styling", "design", "", ""]
+      },
+      {
+        title: "JavaScript Programming",
+        description: "JavaScript ",
+        link: "https://example.com/javascript",
+        keywords: ["javascript", "programming", "dynamic", "", ""]
+      }
+    ];
+
     function openSearch() {
-      document.getElementById("myOverlay").style.display = "block";
+      const overlay = document.getElementById("myOverlay");
+      overlay.style.display = "block";
+      setTimeout(() => {
+        overlay.style.opacity = "1";
+      }, 10);
+      document.getElementById("searchInput").focus();
     }
+
     function closeSearch() {
-      document.getElementById("myOverlay").style.display = "none";
+      const overlay = document.getElementById("myOverlay");
+      overlay.style.opacity = "0";
+      setTimeout(() => {
+        overlay.style.display = "none";
+        document.getElementById("searchResults").innerHTML = "";
+        document.getElementById("searchResults").classList.remove("show");
+      }, 300);
     }
+    async function performSearch(query) {
+      const resultsContainer = document.getElementById("searchResults");
+      
+      if (!query.trim()) {
+        resultsContainer.classList.remove("show");
+        return;
+      }
+
+      resultsContainer.innerHTML = '<div class="loading"><i class="fa fa-spinner fa-spin"></i> กำลังค้นหา...</div>';
+      resultsContainer.classList.add("show");
+      
+      try {
+        let results;
+        
+        switch(selectedAPI) {
+          case 'news':
+            results = await searchNewsAPI(query);
+            break;
+          case 'wikipedia':
+            results = await searchWikipediaAPI(query);
+            break;
+          case 'dummy':
+            results = searchDummyData(query);
+            break;
+          default:
+            results = await searchNewsAPI(query);
+        }
+        
+        displayResults(results, query);
+      } catch (error) {
+        console.error('Error during search:', error);
+        resultsContainer.innerHTML = `<div class="no-results">เกิดข้อผิดพลาดในการค้นหา: ${error.message}</div>`;
+      }
+    }
+
+
+    async function searchNewsAPI(query) {
+
+      await new Promise(resolve => setTimeout(resolve, 800));
+      
+      return [
+        {
+          title: ` ${query}`,
+          description: ` "${query}" `,
+          link: `https://news.example.com/search?q=${encodeURIComponent(query)}`,
+          source: "News API"
+        },
+        {
+          title: ` ${query}`,
+          description: ` "${query}" `,
+          link: `https://articles.example.com/${encodeURIComponent(query)}`,
+          source: "News API"
+        },
+        {
+          title: ` ${query} `,
+          description: ` "${query}" `,
+          link: `https://updates.example.com/topic/${encodeURIComponent(query)}`,
+          source: "News API"
+        }
+      ];
+    }
+
+    async function searchWikipediaAPI(query) {
+      try {
+        const response = await fetch(`https://th.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`);
+        
+        if (!response.ok) {
+          throw new Error('ບໍ່ພັບ');
+        }
+        
+        const data = await response.json();
+        
+        return [{
+          title: data.title,
+          description: data.extract,
+          link: data.content_urls.desktop.page,
+          source: "Wikipedia"
+        }];
+      } catch (error) {
+
+        try {
+          const response = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`);
+          
+          if (!response.ok) {
+            throw new Error('');
+          }
+        
+          const data = await response.json();
+          
+          return [{
+            title: data.title,
+            description: data.extract,
+            link: data.content_urls.desktop.page,
+            source: "Wikipedia (English)"
+          }];
+        } catch (secondError) {
+          throw new Error('');
+        }
+      }
+    }
+
+
+    function searchDummyData(query) {
+
+      return new Promise(resolve => {
+        setTimeout(() => {
+          const lowerQuery = query.toLowerCase();
+          const results = dummyData.filter(item => {
+            return item.title.toLowerCase().includes(lowerQuery) || 
+                   item.description.toLowerCase().includes(lowerQuery) ||
+                   item.keywords.some(keyword => keyword.toLowerCase().includes(lowerQuery));
+          });
+          
+          resolve(results);
+        }, 500);
+      });
+    }
+
+    function displayResults(results, query) {
+      const resultsContainer = document.getElementById("searchResults");
+      
+      if (!results || results.length === 0) {
+        resultsContainer.innerHTML = `<div class="no-results"> "${query}"</div>`;
+        return;
+      }
+      
+      let resultsHTML = '';
+      results.forEach(item => {
+        resultsHTML += `
+          <div class="result-item" onclick="window.open('${item.link}', '_blank')">
+            <div class="result-title">${item.title}</div>
+            <div class="result-link">${item.link}</div>
+            <div class="result-description">${item.description}</div>
+            ${item.source ? `<div style="font-size:12px; color:#888; margin-top:5px;">: ${item.source}</div>` : ''}
+          </div>
+        `;
+      });
+      
+      resultsContainer.innerHTML = resultsHTML;
+    }
+
+    // Event listeners
+    document.getElementById("searchForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const query = document.getElementById("searchInput").value;
+      performSearch(query);
+    });
+
+    document.getElementById("searchInput").addEventListener("input", function() {
+      const query = this.value;
+
+      clearTimeout(this.searchTimeout);
+      this.searchTimeout = setTimeout(() => {
+        performSearch(query);
+      }, 500);
+    });
+
+
+    document.querySelectorAll('.api-option').forEach(option => {
+      option.addEventListener('click', function() {
+        document.querySelectorAll('.api-option').forEach(opt => {
+          opt.classList.remove('active');
+        });
+        this.classList.add('active');
+        selectedAPI = this.getAttribute('data-api');
+        
+
+        const query = document.getElementById("searchInput").value;
+        if (query.trim()) {
+          performSearch(query);
+        }
+      });
+    });
+
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") {
+        closeSearch();
+      }
+    });
+
+    document.getElementById("myOverlay").addEventListener("click", function(e) {
+      if (e.target === this) {
+        closeSearch();
+      }
+    });
   </script>
 </body>
 </html>
