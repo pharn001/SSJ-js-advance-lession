@@ -22,6 +22,13 @@
             }
 
             ul {
+                 position: fixed;
+                  top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1000;
                 display: flex;
                 list-style: none;
                 gap: 30px;
@@ -42,10 +49,15 @@
                 color: #333;
                 margin-top: 40px;
             }
-
+            main{
+                margin-top: 80px;
+            }
             p {
                 color: #666;
                 margin-bottom: 30px;
+            }
+            #home{
+                margin-top: 80px;
             }
         </style>
     </head>
@@ -54,26 +66,35 @@
 <body>
     <div>
         <ul>
-            <li>ຫນ້າຫລັກ</li>
-            <li>ກ່ຽວກັບເຮົາ</li>
-            <li>ບໍລິການ</li>
-            <li>ຕິດຕໍ່</li>
+            <li>
+                <a href="#home">
+                    ຫນ້າຫລັກ
+                </a>
+                </li>
+            <li><a href="link/about.html">ກ່ຽວກັບພວກເຮົາ</a></li>
+            <li><a href="link/service.html">ບໍລິການ</a></li>
+            <li><a href="link/contact.html">ຕິດຕໍ່</a></li>
         </ul>
     </div>
     <main>
-        <section>
+        <section id="home">
             <h1>ຫນ້າຫລັກ</h1>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. A, magni qui soluta, quod dolores laborum esse
+          <p> Lorem ipsum dolor sit amet consectetur adipisicing elit. Deleniti nisi dolores, soluta aperiam explicabo quis saepe fuga commodi illum eveniet. Voluptatibus praesentium saepe reiciendis possimus aspernatur et dolor sapiente repudiandae.
+          Corporis neque nulla labore, quos reprehenderit qui perspiciatis nostrum voluptatum dolorum vero illo magnam nemo quisquam deserunt porro aliquam commodi velit blanditiis sint consectetur minima quia ut consequatur. Unde, sequi!
+          Consequuntur deserunt repellat pariatur delectus eaque sit unde minima facere reiciendis minus cumque, temporibus placeat nihil illum commodi quos laudantium earum reprehenderit, quam dicta quod ipsam? Vero magnam deserunt ea.
+          Voluptates, eveniet maiores? Aspernatur ullam nihil temporibus, suscipit quibusdam eos inventore nemo a. Modi, repudiandae ipsa corrupti ipsum voluptatem facilis error dicta repellat repellendus, quasi quod quidem cum, sapiente dolor.
+          Maiores in facere nobis officia, ullam voluptatem repudiandae assumenda quae id reprehenderit earum, est ratione harum quam modi quos praesentium tempore dolorem dolor deleniti sequi voluptate numquam, totam repellat! Quo?
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. A, magni qui soluta, quod dolores laborum esse
                 similique quisquam quam provident, sequi tempora repellat aut ipsum. Qui recusandae ducimus nihil
                 voluptate.</p>
         </section>
-        <section>
+        <section id="about">
             <h1>ບໍລິການ</h1>
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat cumque dicta expedita minus tempora
                 alias dolor accusantium officiis ut incidunt possimus error consequatur voluptate, vitae deleniti quidem
                 autem aperiam eaque?</p>
         </section>
-        <section>
+        <section id="service">
             <h1>ຕິດຕໍ່</h1>
             <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ipsam optio assumenda dolores numquam natus
                 magni saepe autem ea deserunt? Vero deleniti quia quaerat minima odit fugiat mollitia temporibus

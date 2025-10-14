@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ບໍລິສັດປະຊຸມປະເສີດ - ຜູ້ຊ່ຽວຊານດ້ານການຈັດປະຊຸມ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2E7D32;
+            --secondary-color: #4CAF50;
+            --accent-color: #FFC107;
+            --dark-color: #1B5E20;
+            --light-color: #E8F5E9;
+            --text-color: #333;
+            --text-light: #666;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans Lao', Arial, sans-serif;
+            background-color: #f9f9f9;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--primary-color);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 15px 20px;
+            display: block;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            background-color: var(--dark-color);
+            color: var(--accent-color);
+        }
+        
+        .nav-links a.active {
+            background-color: var(--dark-color);
+            color: var(--accent-color);
+        }
+        
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1531058020387-3be344556be6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #ffb300;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Main Content */
+        main {
+            padding: 50px 0;
+        }
+        
+        section {
+            margin-bottom: 60px;
+            padding: 40px 0;
+        }
+        
+        section:nth-child(even) {
+            background-color: var(--light-color);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .about-content, .services-content, .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .about-text, .contact-info {
+            padding-right: 20px;
+        }
+        
+        .about-image, .contact-form {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-image img, .contact-form img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Noto Sans Lao', Arial, sans-serif;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column p, .footer-column a {
+            color: #ccc;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: var(--accent-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background-color: var(--primary-color);
+                box-shadow: var(--shadow);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .about-content, .services-content, .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-text, .contact-info {
+                padding-right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-handshake"></i>
+                <h1>ບໍລິສັດປະຊຸມປະເສີດ</h1>
+            </div>
+            <div class="contact-info">
+                <p><i class="fas fa-phone"></i> 020 1234 5678</p>
+                <p><i class="fas fa-envelope"></i> info@meetingphued.com</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container nav-container">
+            <ul class="nav-links">
+                <li><a href="#home" class="active">ໜ້າຫຼັກ</a></li>
+                <li><a href="#about">ກ່ຽວກັບບໍລິສັດ</a></li>
+                <li><a href="#services">ບໍລິການ</a></li>
+                <li><a href="#contact">ຕິດຕໍ່</a></li>
+            </ul>
+            <button class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>ຍິນດີຕ້ອນຮັບສູ່ບໍລິສັດປະຊຸມປະເສີດ</h2>
+            <p>ຜູ້ຊ່ຽວຊານດ້ານການຈັດປະຊຸມ ແລະ ງານສຳມະນາ ທີ່ມີປະສົບການກວ່າ 10 ປີ</p>
+            <a href="#contact" class="btn">ຕິດຕໍ່ພວກເຮົາ</a>
+        </div>
+    </section>
+
+    <main class="container">
+        <section id="about">
+            <div class="section-title">
+                <h2>ກ່ຽວກັບບໍລິສັດ</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>ບໍລິສັດປະຊຸມປະເສີດ ຖືກກໍ່ຕັ້ງຂຶ້ນໃນປີ 2018 ໂດຍກຸ່ມນັກທຸລະກິດລາວທີ່ມີປະສົບການການບໍລິຫານການຄ້າກວ່າ 5 ປີ.</p>
+                    <p>ເຮົາເນັ້ນໃສ່ການບໍລິການທີ່ມີຄຸນນະພາບ ແລະ ການດູແລລູກຄ້າແບບໃກ້ຊິດ.</p>
+                    <p>ພັນທະກິດຂອງເຮົາແມ່ນການສ້າງຄວາມເຊື່ອມໂຍງລະຫວ່າງທຸລະກິດ ແລະ ຊຸມຊົນທ້ອງຖິ່ນ.</p>
+                    <a href="#services" class="btn" style="margin-top: 20px;">ບໍລິການຂອງພວກເຮົາ</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="ກ່ຽວກັບບໍລິສັດ">
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="section-title">
+                <h2>ບໍລິການ</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>ວາງແຜນຈັດງານປະຊຸມ</h3>
+                    <p>ບໍລິການວາງແຜນ ແລະ ຈັດງານປະຊຸມແບບມືອາຊີບ ທຸກຂະໜາດງານ</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>ປະຊຸມອອນໄລນ໌</h3>
+                    <p>ບໍລິການຈັດປະຊຸມຜ່ານລະບົບອອນໄລນ໌ ທີ່ທັນສະໄໝ</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>ການຕະຫຼາດ</h3>
+                    <p>ບໍລິການດ້ານການຕະຫຼາດ ແລະ ການໂຄສະນາແບບຄົບວົງຈອນ</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>ອອກແບບໂຄງການ</h3>
+                    <p>ຮັບຈ້າງອອກແບບໂຄງການສື່ສານອອນໄລນ໌ ແບບມືອາຊີບ</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="section-title">
+                <h2>ຕິດຕໍ່</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>ຂໍ້ມູນຕິດຕໍ່</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> ທີ່ຢູ່: 123 ຖະໜົນສີໄຄ, ນະຄອນຫຼວງວຽງຈັນ</p>
+                    <p><i class="fas fa-phone"></i> ໂທລະສັບ: 020 1234 5678</p>
+                    <p><i class="fas fa-envelope"></i> ອີເມວ: info@meetingphued.com</p>
+                    <p><i class="fas fa-clock"></i> ເວລາເປີດບໍລິການ: ຈັນ-ສຸກ 8:00-17:00</p>
+                    
+                    <h3 style="margin-top: 30px;">ຕິດຕາມພວກເຮົາ</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>ສົ່ງຂໍ້ຄວາມຫາພວກເຮົາ</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">ຊື່-ນາມສະກຸນ</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">ອີເມວ</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">ໂທລະສັບ</label>
+                            <input type="tel" id="phone" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">ຂໍ້ຄວາມ</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">ສົ່ງຂໍ້ຄວາມ</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ກ່ຽວກັບພວກເຮົາ</h3>
+                    <p>ບໍລິສັດປະຊຸມປະເສີດ ແມ່ນຜູ້ຊ່ຽວຊານດ້ານການຈັດປະຊຸມ ແລະ ງານສຳມະນາ ທີ່ມີປະສົບການກວ່າ 10 ປີ.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>ລິ້ງຕ່າງໆ</h3>
+                    <a href="#home">ໜ້າຫຼັກ</a>
+                    <a href="#about">ກ່ຽວກັບພວກເຮົາ</a>
+                    <a href="#services">ບໍລິການ</a>
+                    <a href="#contact">ຕິດຕໍ່</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>ບໍລິການ</h3>
+                    <a href="#">ຈັດງານປະຊຸມ</a>
+                    <a href="#">ປະຊຸມອອນໄລນ໌</a>
+                    <a href="#">ການຕະຫຼາດ</a>
+                    <a href="#">ອອກແບບໂຄງການ</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>ຕິດຕໍ່</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 ຖະໜົນສີໄຄ, ວຽງຈັນ</p>
+                    <p><i class="fas fa-phone"></i> 020 1234 5678</p>
+                    <p><i class="fas fa-envelope"></i> info@meetingphued.com</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 ບໍລິສັດປະຊຸມປະເສີດ. ສະຫງວນລິຂະສິດທັງຫມົດ.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu after clicking a link
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+        
+        // Active navigation link highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
