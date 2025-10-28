@@ -1,0 +1,40 @@
+.header{
+    background-color: #f8f9fa;
+    padding: 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+.container{
+    display: flex;
+    flex-direction: row;
+}
+.menu{
+    background: #000;
+    color: white;
+    padding: 10px;   
+    font-family: 'phetsarath ot';
+   display: flex;
+   flex-direction: column;
+}
+.footer{
+    background-color: #343a40;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+.main-content{
+    margin: 20px;
+   
+    line-height: 1.6;
+    width: 70%;
+}
+.main-right{   
+    width: 30%;
+    margin-left: 20px;
+}
+.main-content img{
+    width: 300px;
+    height: 300px;
+    border-radius: 10px;
+}
